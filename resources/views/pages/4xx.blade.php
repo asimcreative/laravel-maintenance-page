@@ -1,0 +1,9 @@
+@extends('maintenance::layout')
+
+@section('icon')
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <circle cx="24" cy="24" r="17"/>
+        <path d="M24 16v10"/>
+        <path d="M24 32v.01"/>
+    </svg>
+@endsection
