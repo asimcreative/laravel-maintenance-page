@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to `asimcreative/laravel-maintenance-page` are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-16
+
+### Added
+
+- Blade views for maintenance (503) and error pages (404, 419, 429, 500), plus generic 4xx and 5xx pages, under the `maintenance::` namespace.
+- Works with `php artisan down --render="maintenance::503"`, including `--retry` (seconds or a date) and `--refresh`.
+- Registered as Laravel's `errors::*` pages (401, 402, 403, 404, 419, 429, 500, 503, 4xx, 5xx) behind the application's own `resources/views/errors`; can be turned off.
+- Config for brand name, logo (URL, path or data URI), light and dark color palettes, theme (`auto`, `light`, `dark`), home and contact links, estimated return time, date format, auto-refresh and per-page text.
+- Estimated return time as a date (formatted in the app timezone, hidden once passed) or free text; falls back to the `--retry` date.
+- Retry-After shown in words on 429, 503 and 5xx pages.
+- Translations in `lang/en/messages.php`, publishable; right-to-left direction for Urdu, Arabic, Persian and other RTL locales.
+- Self-contained pages: inline CSS and SVG, system fonts, no external requests.
+- Accessibility: one `h1`, `main` landmark, decorative icons hidden from assistive technology, visible focus styles, reduced-motion and forced-colors support, readable contrast in both themes.
+- Config values that reach CSS or links are sanitised (colors, `javascript:` URLs).
+- Support for Laravel 12 and 13 on PHP 8.2+.
+
+[1.0.0]: https://github.com/asimcreative/laravel-maintenance-page/releases/tag/v1.0.0
