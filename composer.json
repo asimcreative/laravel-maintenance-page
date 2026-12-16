@@ -1,0 +1,66 @@
+{
+    "name": "asimcreative/laravel-maintenance-page",
+    "description": "Beautiful, accessible and customisable maintenance (503) and error pages (404, 419, 429, 500) for Laravel as publishable Blade views: brand, logo, colors, contact link, estimated return time, auto-refresh, dark and light themes, no external assets.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "maintenance",
+        "maintenance-mode",
+        "error-pages",
+        "503",
+        "404",
+        "blade",
+        "dark-mode",
+        "accessibility"
+    ],
+    "homepage": "https://github.com/asimcreative/laravel-maintenance-page",
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/asimcreative/laravel-maintenance-page/issues",
+        "source": "https://github.com/asimcreative/laravel-maintenance-page"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/translation": "^12.0 || ^13.0",
+        "illuminate/view": "^12.0 || ^13.0",
+        "nesbot/carbon": "^3.8"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AsimCreative\\MaintenancePage\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimCreative\\MaintenancePage\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AsimCreative\\MaintenancePage\\MaintenancePageServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
