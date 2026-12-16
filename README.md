@@ -1,12 +1,10 @@
 # Laravel Maintenance Page
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/asimcreative/laravel-maintenance-page.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-maintenance-page)
-[![PHP Version](https://img.shields.io/packagist/php-v/asimcreative/laravel-maintenance-page.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-maintenance-page)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
 [![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
-[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-maintenance-page.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-maintenance-page)
-[![License](https://img.shields.io/packagist/l/asimcreative/laravel-maintenance-page.svg?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
-Beautiful, accessible maintenance and error pages for Laravel that carry your brand, in one `composer require`.
+Beautiful, accessible maintenance and error pages for Laravel that carry your brand, in one Composer package.
 
 Laravel's default "Service Unavailable" page tells visitors nothing and looks like nobody is home. This package replaces the 503, 404, 419, 429 and 500 pages (and every other 4xx and 5xx) with clean, branded pages: your name or logo, your colors, a contact link, when you expect to be back, and an auto-refresh so visitors land on the site the moment it returns. Light and dark themes, no external fonts, scripts or stylesheets.
 
@@ -30,8 +28,11 @@ php artisan down --render="maintenance::503" --retry=1800
 
 ## Installation
 
+Not on Packagist yet, so Composer installs it straight from GitHub.
+
 ```bash
-composer require asimcreative/laravel-maintenance-page
+composer config repositories.laravel-maintenance-page vcs https://github.com/asimcreative/laravel-maintenance-page
+composer require asimcreative/laravel-maintenance-page:^1.0
 ```
 
 The service provider is registered automatically. From now on Laravel renders these pages for HTTP errors (when `APP_DEBUG=false`).
