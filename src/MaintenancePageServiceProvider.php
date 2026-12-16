@@ -31,6 +31,10 @@ final class MaintenancePageServiceProvider extends ServiceProvider
             $views->composer('maintenance::*', PageComposer::class);
         });
 
+        if ($this->app->make('config')->get('maintenance-page.register_error_pages', true)) {
+            $this->registerErrorPages();
+        }
+
         if ($this->app->runningInConsole()) {
             $this->publishes([
                 __DIR__.'/../config/maintenance-page.php' => $this->app->configPath('maintenance-page.php'),
@@ -43,6 +47,23 @@ final class MaintenancePageServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__.'/../lang' => $this->app->langPath('vendor/maintenance'),
             ], 'maintenance-page-lang');
+        }
+    }
+
+    /**
+     * Laravel looks up error pages as errors::{code}, built from every entry
+     * in view.paths plus its own fallback directory. Appending a directory
+     * that only contains errors/*.blade.php puts these pages after the
+     * application's own resources/views/errors and before the framework's.
+     */
+    private function registerErrorPages(): void
+    {
+        $config = $this->app->make('config');
+        $path = realpath(__DIR__.'/../resources/error-views') ?: __DIR__.'/../resources/error-views';
+        $paths = (array) $config->get('view.paths', []);
+
+        if (! in_array($path, $paths, true)) {
+            $config->set('view.paths', [...$paths, $path]);
         }
     }
 }

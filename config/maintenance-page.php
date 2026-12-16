@@ -120,4 +120,17 @@ return [
         // 503 => ['title' => 'Upgrading our servers', 'message' => 'Back shortly.'],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Use as Laravel's error pages
+    |--------------------------------------------------------------------------
+    |
+    | When true, these views answer Laravel's errors::* lookups (404, 419,
+    | 429, 500, 503, any other 4xx and 5xx). Your own views in
+    | resources/views/errors still take precedence.
+    |
+    */
+
+    'register_error_pages' => true,
+
 ];
