@@ -1,14 +1,20 @@
-# Laravel Maintenance Page
+# Laravel Maintenance Page: branded, accessible maintenance and error pages for Laravel
+
+Laravel Maintenance Page is a free, open-source package for Laravel 12 and 13 that replaces the default 503 maintenance page and the 404, 419, 429 and 500 error pages (and every other 4xx and 5xx) with clean, accessible pages that carry your brand. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 [![CI](https://github.com/asimcreative/laravel-maintenance-page/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-maintenance-page/actions/workflows/ci.yml) [![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-maintenance-page.svg)](https://packagist.org/packages/asimcreative/laravel-maintenance-page) [![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-maintenance-page.svg)](https://packagist.org/packages/asimcreative/laravel-maintenance-page) [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net) [![Laravel](https://img.shields.io/badge/laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
-Beautiful, accessible maintenance and error pages for Laravel that carry your brand, in one Composer package.
+```bash
+composer require asimcreative/laravel-maintenance-page
+```
 
 Laravel's default "Service Unavailable" page tells visitors nothing and looks like nobody is home. This package replaces the 503, 404, 419, 429 and 500 pages (and every other 4xx and 5xx) with clean, branded pages: your name or logo, your colors, a contact link, when you expect to be back, and an auto-refresh so visitors land on the site the moment it returns. Light and dark themes, no external fonts, scripts or stylesheets.
 
 ```bash
 php artisan down --render="maintenance::503" --retry=1800
 ```
+
+![Laravel Maintenance Page: the default 503 maintenance page in the light theme, with the brand name, a "We'll be right back" heading and an auto-refresh notice](docs/screenshot.png)
 
 ## Features
 
@@ -198,6 +204,32 @@ All text lives in `lang/en/messages.php`. Publish it with `--tag=maintenance-pag
 - Default palettes meet WCAG AA contrast in both themes
 - Animation only runs when `prefers-reduced-motion` allows it; `forced-colors` keeps buttons visible
 - Auto-refresh is announced on the page and can be disabled (`refresh.seconds = 0`)
+
+## FAQ
+
+### Is Laravel Maintenance Page free?
+
+Yes. It is open source under the MIT License and installs from Packagist with `composer require asimcreative/laravel-maintenance-page`. The service provider is registered automatically.
+
+### Which Laravel and PHP versions are supported?
+
+Laravel 12 and 13 on PHP 8.2 or newer. CI runs the tests on PHP 8.2, 8.3 and 8.4 with Laravel 12, on PHP 8.3 and 8.4 with Laravel 13, and once with the lowest allowed dependency versions.
+
+### How do I show the maintenance page with `php artisan down`?
+
+Run `php artisan down --render="maintenance::503" --retry=1800`. The page shows the `Retry-After` time in words and can refresh itself, so visitors land on the site again as soon as it is back.
+
+### Will it override my own error views?
+
+No. Views in your own `resources/views/errors` folder still win; the package only replaces Laravel's default error pages. The pages are used for HTTP errors when `APP_DEBUG=false`.
+
+### Does it load external fonts, scripts or stylesheets?
+
+No. The pages use inline CSS and SVG with system fonts and make no external requests, so they still render when your CDN or asset build is down.
+
+### Can I translate the pages into Urdu or other right-to-left languages?
+
+Yes. All text goes through Laravel's translator (English ships with the package), and the pages switch to a right-to-left layout for Urdu, Arabic, Persian and other RTL locales. Publish the translations with `--tag=maintenance-page-lang` to add your own.
 
 ## Testing
 
