@@ -50,6 +50,25 @@ final class ErrorPagesTest extends TestCase
     }
 
     #[Test]
+    public function the_419_page_links_back_to_the_referring_page(): void
+    {
+        $this->get('/abort/419', ['Referer' => 'http://localhost/checkout'])
+            ->assertStatus(419)
+            ->assertSee('<a class="mp-button mp-button-secondary" href="http://localhost/checkout">Go back</a>', false);
+    }
+
+    #[Test]
+    public function the_419_page_has_no_go_back_button_without_a_referring_page(): void
+    {
+        // Without a Referer, url()->previous() falls back to the site root,
+        // which the "Back to homepage" button already links to.
+        $this->get('/abort/419')
+            ->assertStatus(419)
+            ->assertSee('Back to homepage')
+            ->assertDontSee('>Go back</a>', false);
+    }
+
+    #[Test]
     public function unknown_routes_use_the_404_page(): void
     {
         $this->get('/does-not-exist')
