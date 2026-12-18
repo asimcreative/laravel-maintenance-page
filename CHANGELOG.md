@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-maintenance-page` are documented in
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- The 419 page no longer shows a "Go back" button that links to the site root when the request has no Referer (and no previous URL in the session). Laravel's `url()->previous()` falls back to `/` in that case, so the page showed two buttons to the homepage.
+
 ## [1.0.1] - 2026-12-16
 
 ### Changed

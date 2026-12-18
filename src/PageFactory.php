@@ -221,12 +221,21 @@ final class PageFactory
         }
 
         try {
-            $previous = $this->container->make('url')->previous();
+            $url = $this->container->make('url');
+            $previous = $url->previous();
+            // Without a Referer or a previous URL in the session, previous()
+            // falls back to the site root, and the home button already links
+            // there: two buttons to the same page would only confuse.
+            $home = $url->to('/');
         } catch (Throwable) {
             return null;
         }
 
-        return Sanitize::url(is_string($previous) ? $previous : null);
+        if (! is_string($previous) || rtrim($previous, '/') === rtrim($home, '/')) {
+            return null;
+        }
+
+        return Sanitize::url($previous);
     }
 
     private function string(string $key): ?string
