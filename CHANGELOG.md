@@ -4,7 +4,7 @@ All notable changes to `asimcreative/laravel-maintenance-page` are documented in
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## [1.0.2] - 2026-12-21
 
 ### Fixed
 
@@ -36,5 +36,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Config values that reach CSS or links are sanitised (colors, `javascript:` URLs).
 - Support for Laravel 12 and 13 on PHP 8.2+.
 
+[1.0.2]: https://github.com/asimcreative/laravel-maintenance-page/releases/tag/v1.0.2
 [1.0.1]: https://github.com/asimcreative/laravel-maintenance-page/releases/tag/v1.0.1
 [1.0.0]: https://github.com/asimcreative/laravel-maintenance-page/releases/tag/v1.0.0
