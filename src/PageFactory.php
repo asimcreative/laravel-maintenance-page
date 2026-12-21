@@ -64,7 +64,7 @@ final class PageFactory
         return new Page(
             code: $code,
             title: $this->text($code, 'title'),
-            message: $this->text($code, 'message'),
+            message: $this->denialMessage($code, $exception) ?? $this->text($code, 'message'),
             brandName: $brand,
             logoUrl: Sanitize::imageUrl($this->config->get('maintenance-page.brand.logo_url')),
             logoAlt: $this->string('brand.logo_alt') ?? $brand,
@@ -84,11 +84,33 @@ final class PageFactory
         );
     }
 
-    private function text(int $code, string $field): string
+    /**
+     * Laravel's own 403 page prints the exception message, so the reason from
+     * abort(403, '...') or a policy reaches the visitor. Keep that. No other
+     * page does it: messages of other errors may hold internal details. Text
+     * set in the config still wins.
+     */
+    private function denialMessage(int $code, mixed $exception): ?string
+    {
+        if ($code !== 403 || ! $exception instanceof HttpExceptionInterface || $this->override($code, 'message') !== null) {
+            return null;
+        }
+
+        $message = trim($exception->getMessage());
+
+        return $message === '' ? null : (string) $this->translator->get($message);
+    }
+
+    private function override(int $code, string $field): ?string
     {
         $override = $this->config->get("maintenance-page.pages.{$code}.{$field}");
 
-        if (is_string($override) && trim($override) !== '') {
+        return is_string($override) && trim($override) !== '' ? $override : null;
+    }
+
+    private function text(int $code, string $field): string
+    {
+        if (($override = $this->override($code, $field)) !== null) {
             return $override;
         }
 

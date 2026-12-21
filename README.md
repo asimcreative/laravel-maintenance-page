@@ -151,6 +151,8 @@ Nothing to do. With `register_error_pages` on, Laravel finds these views when it
 2. this package (401, 402, 403, 404, 419, 429, 500, 503, 4xx, 5xx)
 3. Laravel's built-in pages
 
+As on Laravel's own 403 page, the reason given with `abort(403, 'Your plan has expired.')` or by a policy is shown to the visitor. Set `pages.403.message` in the config to always show your own text. Other pages never print the exception message.
+
 JSON requests still get Laravel's JSON error response. With `APP_DEBUG=true`, Laravel shows its debug page for exceptions, as usual.
 
 To use one page inside your own error view:

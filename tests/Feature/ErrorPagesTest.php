@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AsimCreative\MaintenancePage\Tests\Feature;
 
 use AsimCreative\MaintenancePage\Tests\TestCase;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Routing\Router;
 use Orchestra\Testbench\Attributes\DefineEnvironment;
@@ -19,6 +20,8 @@ final class ErrorPagesTest extends TestCase
     protected function defineRoutes($router): void
     {
         $router->get('/abort/{code}', static fn (string $code) => abort((int) $code));
+        $router->get('/denied/{code}', static fn (string $code) => abort((int) $code, 'Your <b>plan</b> has expired.'));
+        $router->get('/policy', static fn () => throw new AuthorizationException('You do not own this post.'));
         $router->get('/boom', static fn () => throw new \RuntimeException('Kaboom'));
         $router->get('/throttled', static fn () => 'ok')->middleware('throttle:1,1');
     }
@@ -84,6 +87,35 @@ final class ErrorPagesTest extends TestCase
             ->assertStatus(500)
             ->assertSee('Something went wrong')
             ->assertDontSee('Kaboom');
+    }
+
+    #[Test]
+    public function the_403_page_shows_why_access_was_denied_like_laravels_own_page(): void
+    {
+        $this->get('/denied/403')
+            ->assertForbidden()
+            ->assertSee('<p class="mp-message">Your &lt;b&gt;plan&lt;/b&gt; has expired.</p>', false);
+
+        $this->get('/policy')->assertForbidden()->assertSee('You do not own this post.');
+
+        // Without a message the default text stays.
+        $this->get('/abort/403')->assertForbidden()->assertSee('The request could not be completed.');
+    }
+
+    #[Test]
+    public function other_pages_do_not_print_the_exception_message(): void
+    {
+        foreach ([404, 409, 500, 503] as $code) {
+            $this->get("/denied/{$code}")->assertStatus($code)->assertDontSee('has expired');
+        }
+    }
+
+    #[Test]
+    public function configured_text_wins_over_the_403_reason(): void
+    {
+        $this->app['config']->set('maintenance-page.pages', [403 => ['message' => 'Ask your manager for access.']]);
+
+        $this->get('/denied/403')->assertSee('Ask your manager for access.')->assertDontSee('has expired');
     }
 
     #[Test]
