@@ -21,6 +21,17 @@ final class PageTest extends TestCase
     }
 
     #[Test]
+    public function a_script_in_the_locale_decides_the_direction(): void
+    {
+        $this->assertSame('ltr', $this->page(locale: 'ur_Latn')->dir());
+        $this->assertSame('ltr', $this->page(locale: 'ur-Latn-PK')->dir());
+        $this->assertSame('rtl', $this->page(locale: 'pa_Arab_PK')->dir());
+        $this->assertSame('rtl', $this->page(locale: 'ur_Arab')->dir());
+        $this->assertSame('ltr', $this->page(locale: 'zh_Hant_TW')->dir());
+        $this->assertSame('rtl', $this->page(locale: 'ur_PK')->dir());
+    }
+
+    #[Test]
     public function it_maps_the_theme_to_a_color_scheme(): void
     {
         $this->assertSame('light dark', $this->page(theme: 'auto')->colorScheme());

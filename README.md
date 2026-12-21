@@ -196,7 +196,7 @@ $page = app(\AsimCreative\MaintenancePage\PageFactory::class)->make(404);
 
 ### Translations
 
-All text lives in `lang/en/messages.php`. Publish it with `--tag=maintenance-page-lang` and add a locale directory, for example `lang/vendor/maintenance/ur/messages.php`. Pages render in the app locale; for right-to-left languages the document gets `dir="rtl"`.
+All text lives in `lang/en/messages.php`. Publish it with `--tag=maintenance-page-lang` and add a locale directory, for example `lang/vendor/maintenance/ur/messages.php`. Pages render in the app locale; for right-to-left languages the document gets `dir="rtl"`. A script in the locale counts too: `ur_Latn` (Roman Urdu) stays left-to-right and `pa_Arab` is right-to-left.
 
 ## Accessibility
 

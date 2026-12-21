@@ -15,6 +15,8 @@ final class Page
 {
     public const THEMES = ['auto', 'light', 'dark'];
 
+    private const RTL_SCRIPTS = ['adlm', 'arab', 'aran', 'hebr', 'mand', 'mend', 'nkoo', 'rohg', 'samr', 'syrc', 'thaa'];
+
     private const RTL_LANGUAGES = ['ar', 'arc', 'ckb', 'dv', 'fa', 'he', 'ks', 'ps', 'sd', 'ug', 'ur', 'yi'];
 
     /**
@@ -52,9 +54,15 @@ final class Page
 
     public function dir(): string
     {
-        $language = strtolower(explode('-', $this->lang())[0]);
+        $parts = explode('-', strtolower($this->lang()));
 
-        return in_array($language, self::RTL_LANGUAGES, true) ? 'rtl' : 'ltr';
+        // A four letter script subtag decides over the usual script of the
+        // language: "ur-Latn" is Roman Urdu, "pa-Arab" is Shahmukhi Punjabi.
+        if (preg_match('/^[a-z]{4}$/', $parts[1] ?? '') === 1) {
+            return in_array($parts[1], self::RTL_SCRIPTS, true) ? 'rtl' : 'ltr';
+        }
+
+        return in_array($parts[0], self::RTL_LANGUAGES, true) ? 'rtl' : 'ltr';
     }
 
     public function colorScheme(): string
