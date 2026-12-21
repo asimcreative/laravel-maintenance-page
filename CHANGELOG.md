@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - The 419 page no longer shows a "Go back" button that links to the site root when the request has no Referer (and no previous URL in the session). Laravel's `url()->previous()` falls back to `/` in that case, so the page showed two buttons to the homepage.
 - The 403 page dropped the reason given with `abort(403, '...')` or by a policy and always said "The request could not be completed.". Laravel's own 403 page, which this package replaces, shows it. The reason is now shown (escaped), unless `pages.403.message` is set in the config.
+- The page direction ignored the script in the locale: `ur_Latn` (Roman Urdu) was rendered right-to-left and `pa_Arab` (Shahmukhi Punjabi) left-to-right. A script subtag now decides the direction.
 
 ## [1.0.1] - 2026-12-16
 
