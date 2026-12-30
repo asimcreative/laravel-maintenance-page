@@ -185,6 +185,15 @@ final class ConfigOverridesTest extends TestCase
     }
 
     #[Test]
+    public function free_text_that_starts_with_a_date_is_not_dropped(): void
+    {
+        $html = $this->renderPage('maintenance::503', ['estimated_return' => '2026-12-31, around 6 in the evening']);
+
+        $this->assertStringContainsString('Expected back: 2026-12-31, around 6 in the evening', $html);
+        $this->assertStringNotContainsString('<time', $html);
+    }
+
+    #[Test]
     public function the_return_time_is_only_shown_on_the_maintenance_page(): void
     {
         $html = $this->renderPage('maintenance::500', ['estimated_return' => 'in about an hour']);
