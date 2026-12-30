@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-maintenance-page` are documented in
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- An `estimated_return` that starts with a date but cannot be read as one, such as `2026-12-31, around 6 in the evening`, was silently left off the 503 page. It is now shown as free text.
+
 ## [1.0.2] - 2026-12-21
 
 ### Fixed

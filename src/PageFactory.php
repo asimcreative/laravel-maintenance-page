@@ -168,7 +168,13 @@ final class PageFactory
         $value = $this->config->get('maintenance-page.estimated_return');
 
         if ($value instanceof DateTimeInterface || (is_string($value) && $this->looksLikeDate($value))) {
-            return [$this->future($this->parseDate($value)), null];
+            $date = $this->parseDate($value);
+
+            // "2026-12-31, around 6pm" starts like a date but is free text:
+            // show it rather than dropping the whole line.
+            if ($date !== null) {
+                return [$this->future($date), null];
+            }
         }
 
         if (is_string($value) && trim($value) !== '') {
